@@ -1,0 +1,26 @@
+# When main gets a version that has no release yet, packs the mod with its loader and makes a release from that version's notes in CHANGELOG.md
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          v=$(tr -d '[:space:]' < VERSION)
+          if gh release view "v$v" >/dev/null 2>&1; then echo "$v is already out"; exit 0; fi
+          tr -d '\r' < CHANGELOG.md | awk -v v="$v" '/^## /{on=($2==v);next} on' > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then echo "No notes for $v in CHANGELOG.md"; exit 1; fi
+          mkdir out && unzip -q loader/loader.zip -d out
+          mkdir -p out/BepInEx/plugins/AvalonClock && cp dist/AvalonClock.dll out/BepInEx/plugins/AvalonClock/
+          cp "INSTALL.txt" "out/README - AvalonClock.txt"
+          (cd out && zip -qr ../AvalonClock.zip .)
+          gh release create "v$v" AvalonClock.zip --target "$GITHUB_SHA" --title "Version $v" --notes-file notes.md

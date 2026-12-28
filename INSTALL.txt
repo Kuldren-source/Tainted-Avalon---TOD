@@ -1,0 +1,16 @@
+AVALON CLOCK 1.0.1
+for Tainted Grail: The Fall of Avalon (Windows, Steam)
+
+1. Close the game.
+2. In Steam, right-click the game, then Manage, then Browse local files.
+3. Copy everything from the zip into that folder, so that winhttp.dll sits next to Fall of Avalon.exe.
+4. Start the game. The first start takes several minutes and needs an internet connection while the mod loader sets itself up. Later starts are normal.
+
+Windows and the Steam version only. A game update can break it until the mod is updated.
+
+F7 shows or hides the dial. Shift+F7 changes when it shows. Ctrl+F7 moves it:
+drag with the mouse or use the arrow keys, Page Up/Down for size, Home for the
+next corner, then Ctrl+F7 again to save.
+
+Settings: BepInEx/config/avalonclock.cfg, after the first start.
+To remove: delete BepInEx/plugins/AvalonClock.
